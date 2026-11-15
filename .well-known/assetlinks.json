@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bloqueio.app",
+      "sha256_cert_fingerprints": [
+        "1F:5A:B3:FB:C3:11:9E:8C:E6:BF:C9:77:20:A7:E5:8F:05:E3:80:21:57:36:89:DB:FF:06:3E:4A:FC:0A:2D:92"
+      ]
+    }
+  }
+]
