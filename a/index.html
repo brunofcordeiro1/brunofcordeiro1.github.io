@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Aliança — abrir no app</title>
+<style>
+  :root { --fundo:#FBF8F2; --cartao:#FFFFFF; --texto:#1B2A4A; --suave:#5A6478; --marinho:#1B2A4A; --borda:#E7E1D4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo:#0F1729; --cartao:#17213A; --texto:#EEF1F7; --suave:#A7B0C2; --borda:#26324F; --marinho:#2B4A80; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+    background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:420px; width:100%; background:var(--cartao); border:1px solid var(--borda); border-radius:16px; padding:28px 24px; }
+  h1 { font-size:22px; margin:0 0 8px; }
+  p { color:var(--suave); margin:0 0 16px; }
+  a.botao { display:block; text-align:center; text-decoration:none; background:var(--marinho); color:#fff;
+    font-weight:600; padding:14px 16px; border-radius:10px; margin:20px 0 12px; }
+  small { color:var(--suave); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titulo">Abrir no Aliança</h1>
+  <p id="texto">Este link é do app Aliança. Toque no botão para abrir no app.</p>
+  <a class="botao" id="abrir" href="/">Abrir no Aliança</a>
+  <small>Se nada acontecer, este celular não tem o Aliança instalado (ou o link deve ser aberto no outro celular).
+  Os dados do link ficam só no seu aparelho: eles não são enviados a este site.</small>
+</main>
+<script>
+  // Tudo depois do "#" fica no navegador: o site nunca recebe esses dados.
+  var dados = location.hash.replace(/^#/, "");
+  var tipo = (/(?:^|&)t=([^&]*)/.exec(dados) || [])[1];
+  var textos = {
+    ped: ["Pedido de liberação", "Abra no Aliança para ver o pedido e aprovar (ou recusar)."],
+    res: ["Resposta da pessoa de confiança", "Abra no Aliança do celular protegido para liberar."],
+    par: ["Pareamento", "Abra no Aliança do celular protegido para parear."]
+  };
+  if (textos[tipo]) {
+    document.getElementById("titulo").textContent = textos[tipo][0];
+    document.getElementById("texto").textContent = textos[tipo][1];
+  }
+  if (dados) {
+    document.getElementById("abrir").href =
+      "intent://a?d=" + encodeURIComponent(dados) + "#Intent;scheme=alianca;package=com.bloqueio.app;end";
+  }
+</script>
+</body>
+</html>
